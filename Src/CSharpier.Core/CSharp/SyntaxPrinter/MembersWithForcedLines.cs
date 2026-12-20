@@ -202,7 +202,18 @@ internal static class MembersWithForcedLines
 
             if (!addBlankLine)
             {
-                addBlankLine = member.AttributeLists.Any() || triviaContainsCommentOrNewLine;
+                // a field with inline attributes gets a blank line only when the source has one
+                var attributesForceBlankLine =
+                    member.AttributeLists.Any()
+                    && (
+                        member is not BaseFieldDeclarationSyntax
+                        || member
+                            .AttributeLists[^1]
+                            .CloseBracketToken.TrailingTrivia.Any(o =>
+                                o.RawSyntaxKind() is SyntaxKind.EndOfLineTrivia
+                            )
+                    );
+                addBlankLine = attributesForceBlankLine || triviaContainsCommentOrNewLine;
             }
 
             if (printExtraNewLines)

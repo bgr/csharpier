@@ -1,0 +1,32 @@
+class ClassName
+{
+    [SerializeField] VRRuntime runtime;
+    [SerializeField] VRRuntime runtime2;
+    [SerializeField]
+    VRRuntime runtime3;
+
+    [Header("Header")]
+
+    [SerializeField] VRRuntime runtime4;
+
+    [Header("Header")]
+
+
+    [SerializeField]   private   int field1;
+    [Obsolete]   [SerializeField] int field2;
+    [Obsolete] [SerializeField]
+
+    int field3;
+
+    [Obsolete] // comment
+    [SerializeField] int field4;
+
+    [Obsolete]
+    // comment
+    [SerializeField] int field5;
+
+    [Obsolete] /* comment */ [SerializeField] int field6;
+
+    [Obsolete] public event EventHandler Event;
+    [Obsolete] public string Property { get; set; }
+}
